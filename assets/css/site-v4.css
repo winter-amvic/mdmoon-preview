@@ -370,3 +370,316 @@ html[lang="zh"] .hero h1 { font-size: calc(var(--t-hero) * 0.78); }
 @media (max-width: 560px) {
   .hair-video, .hair-credit, .hair-note { max-width: 100%; }
 }
+
+/* ==========================================================================
+   2026-11-05 · pico-laser.html  (data-page="pico")
+   토큰 추가는 3개뿐: --gold-ink / --r-card / --dur  (아트디렉션 §9-1)
+   ========================================================================== */
+:root {
+  --gold-ink: #856016; /* 텍스트·포커스 링 전용. ivory 5.24:1 / ivory-2 4.72:1 */
+  --r-card: 4px;       /* 기존 .promo__item 값 재사용 */
+  --dur: 200ms;
+}
+
+/* 포커스: 이전 사이트에 focus-visible 규칙이 0건이었다 (2단계 §4.2) */
+:focus-visible {
+  outline: 2px solid var(--gold-ink);
+  outline-offset: 3px;
+}
+[data-page="pico"] .section--ink :focus-visible,
+.hero--sub :focus-visible { outline-color: var(--gold-2); }
+
+/* sticky 헤더 84px 에 앵커가 가리지 않게 (WCAG 2.4.11) */
+[id] { scroll-margin-top: 96px; }
+
+/* eyebrow: 기존 --gold(3.26:1 ivory)는 밝은 면에서 미달 → 이 페이지는 --gold-ink */
+[data-page="pico"] .section .eyebrow,
+[data-page="pico"] .pico-next .eyebrow { color: var(--gold-ink); }
+
+/* 푸터 저대비(전 페이지 공통 결함) — 이 페이지만 스코프 보정, 전역 수정은 PM 별도 카드 */
+[data-page="pico"] .foot__note,
+[data-page="pico"] .foot__note span { color: rgba(248, 245, 239, 0.78); }
+
+/* --- hero ------------------------------------------------------------- */
+.hero--sub { min-height: min(62vh, 560px); }
+/* 기존 .hero h1 은 900px 이하·데스크톱에서 --t-hero 보다 작은 값을 덮어쓴다.
+   아트디렉션 §3 은 360=46.4px / 1440=102.4px 를 요구하므로 이 페이지에서만 되돌린다. */
+.hero--sub h1 { font-size: var(--t-hero); line-height: 1.06; letter-spacing: -0.022em; }
+.hero--sub .hero__lede { max-width: 54ch; }
+@media (max-width: 620px) {
+  .hero--sub { min-height: 0; padding-block: 72px 64px; }
+  .hero--sub .hero__lede { max-width: 100%; }
+  .hero--sub .hero__actions { flex-direction: column; align-items: stretch; }
+  .hero--sub .hero__actions .btn { width: 100%; min-height: 46px; justify-content: center; }
+}
+
+/* --- 적응증 ------------------------------------------------------------ */
+.pico-lead {
+  font-size: var(--t-lead);
+  line-height: 1.68;
+  color: rgba(10, 26, 36, 0.74);
+  max-width: 54ch;
+  margin: 0;
+  font-weight: 300;
+}
+.pico-cards {
+  list-style: none;
+  margin: var(--s-4) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+.pico-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  min-height: 148px;
+  padding: var(--s-3);
+  background: var(--ivory);
+  border: 1px solid rgba(10, 26, 36, 0.12);
+  border-radius: var(--r-card);
+}
+.pico-card__num {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--gold-ink);
+  font-variant-numeric: tabular-nums;
+}
+.pico-card__title {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.004em;
+  color: var(--ink);
+}
+.pico-note {
+  margin: var(--s-3) 0 0;
+  max-width: 62ch;
+  font-size: var(--t-small);
+  line-height: 1.72;
+  color: rgba(10, 26, 36, 0.74);
+}
+@media (max-width: 900px) {
+  .pico-cards { grid-template-columns: repeat(2, 1fr); }
+}
+/* 360px: 카드 박스 → 헤어라인 목록 (아트디렉션 §4.3, 860.5px 예산) */
+@media (max-width: 620px) {
+  .pico-lead { display: none; }
+  .pico-cards { grid-template-columns: 1fr; gap: 0; margin-top: var(--s-4); }
+  .pico-card {
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--s-2);
+    min-height: 0;
+    padding: 14px 0;
+    border: 0;
+    border-bottom: 1px solid rgba(10, 26, 36, 0.12);
+    border-radius: 0;
+    background: none;
+  }
+  .pico-card__num { font-size: var(--t-micro); }
+}
+
+/* --- 원리·장비 --------------------------------------------------------- */
+.pico-split {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(1.8rem, 4vw, 4rem);
+  align-items: center;
+}
+.pico-split h2 { margin: var(--s-2) 0 var(--s-3); }
+.pico-split p { max-width: 46ch; }
+.pico-figure { margin: 0; }
+.pico-figure img {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--r-card);
+  background: var(--ivory-2);
+}
+.pico-figure__cap {
+  margin-top: var(--s-2);
+  max-width: 34ch;
+  font-size: var(--t-small);
+  line-height: 1.72;
+  color: rgba(10, 26, 36, 0.72);
+}
+@media (max-width: 900px) {
+  .pico-split { grid-template-columns: 1fr; gap: var(--s-4); }
+  .pico-figure img { max-width: 350px; margin-inline: auto; }
+}
+
+/* --- 진행 과정 --------------------------------------------------------- */
+.pico-steps {
+  list-style: none;
+  margin: var(--s-4) auto 0;
+  padding: 0;
+  max-width: 720px;
+}
+.pico-step {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: var(--s-2);
+  padding-block: var(--s-4);
+}
+.pico-step + .pico-step { border-top: 1px solid rgba(10, 26, 36, 0.12); }
+.pico-step__num {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--gold-ink);
+  font-variant-numeric: tabular-nums;
+}
+.pico-step__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.pico-step__desc {
+  margin: var(--s-1) 0 0;
+  font-size: var(--t-body);
+  line-height: 1.72;
+  color: rgba(10, 26, 36, 0.74);
+}
+
+/* --- FAQ --------------------------------------------------------------- */
+.pico-faq {
+  max-width: 720px;
+  margin: var(--s-4) auto 0;
+  border-top: 1px solid rgba(10, 26, 36, 0.12);
+}
+.pico-faq__item { border-bottom: 1px solid rgba(10, 26, 36, 0.12); }
+.pico-faq__q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  min-height: 56px;
+  padding: 16px 20px;
+  cursor: pointer;
+  font-size: var(--t-body);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink);
+  list-style: none;
+}
+.pico-faq__q::-webkit-details-marker { display: none; }
+.pico-faq__q:hover { background: rgba(10, 26, 36, 0.04); }
+.pico-faq__ico {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  color: var(--gold-ink);
+  transition: transform var(--dur) cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.pico-faq__item[open] .pico-faq__ico { transform: rotate(45deg); }
+.pico-faq__a { padding: 0 20px 20px; }
+.pico-faq__a p {
+  margin: 0;
+  max-width: 62ch;
+  font-size: var(--t-body);
+  line-height: 1.72;
+  color: rgba(10, 26, 36, 0.74);
+}
+@media (max-width: 620px) {
+  .pico-faq__q { padding: 16px 0; font-size: 1rem; }
+  .pico-faq__a { padding: 0 0 20px; }
+}
+
+/* --- 비용 --------------------------------------------------------------- */
+.pico-cost {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--s-4);
+  background: var(--ivory);
+  border: 1px solid rgba(10, 26, 36, 0.12);
+  border-radius: var(--r-card);
+}
+.pico-cost h2 { margin: var(--s-2) 0 var(--s-3); }
+.pico-cost p { margin: 0; max-width: 56ch; line-height: 1.72; color: rgba(10, 26, 36, 0.8); }
+.pico-cost__cta { margin-top: var(--s-3); }
+@media (max-width: 620px) {
+  .pico-cost { padding: var(--s-3); }
+  .pico-cost__cta { width: 100%; justify-content: center; }
+}
+.pico-next {
+  max-width: 720px;
+  margin: var(--s-4) auto 0;
+  padding-top: var(--s-3);
+  border-top: 1px solid rgba(10, 26, 36, 0.12);
+}
+.pico-next__title {
+  margin: var(--s-1) 0 0;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.pico-next ul {
+  list-style: none;
+  margin: var(--s-2) 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+.pico-next a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 0;
+  color: var(--gold-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.pico-next a:hover { text-decoration-thickness: 2px; }
+.pico-next a:focus-visible { outline-offset: 2px; }
+
+/* --- 폼(이 페이지 한정): 라벨 .6 은 ivory-2 에서 4.37:1 실패 → .72 ------- */
+[data-page="pico"] .field label { color: rgba(10, 26, 36, 0.72); }
+[data-page="pico"] .form__note { color: rgba(10, 26, 36, 0.68); }
+[data-page="pico"] .field input:focus,
+[data-page="pico"] .field select:focus,
+[data-page="pico"] .field textarea:focus {
+  outline: 2px solid var(--gold-ink);
+  outline-offset: 2px;
+  border-color: var(--gold-ink);
+}
+[data-page="pico"] .form .btn { min-height: 46px; }
+@media (max-width: 620px) {
+  [data-page="pico"] .form .btn { width: 100%; justify-content: center; }
+}
+
+/* --- 언어 배율: html[lang="zh"] 불발 회피용 data-lang (아트디렉션 §3.2) --- */
+html[data-lang="ko"] [data-page="pico"] .hero--sub h1 { font-size: calc(var(--t-hero) * 0.72); line-height: 1.18; }
+html[data-lang="zh"] [data-page="pico"] .hero--sub h1 { font-size: calc(var(--t-hero) * 0.78); line-height: 1.18; }
+html[data-lang="ko"] [data-page="pico"] .hero--sub .hero__lede,
+html[data-lang="zh"] [data-page="pico"] .hero--sub .hero__lede { font-size: calc(var(--t-lead) * 0.96); }
+html[data-lang="ko"] [data-page="pico"] .eyebrow { font-size: 12px; letter-spacing: 0.06em; }
+html[data-lang="zh"] [data-page="pico"] .eyebrow { font-size: 12px; letter-spacing: 0.08em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pico-faq__ico { transition: none; }
+}
+
+
+/* 푸터 상세 주소 가독성 */
+.foot__addr {
+  display: block;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: rgba(248, 245, 239, 0.72);
+  margin-top: 0.2rem;
+}

@@ -52,7 +52,9 @@
     var titles = dict["meta." + (document.body.dataset.page || "home") + ".title"];
     if (titles) document.title = titles;
 
-    document.documentElement.setAttribute("lang", lang === "zh" ? "zh-CN" : lang);
+    /* R-3(2단계 확정): 중문 표기 단일 정본은 zh-Hans. zh-CN 은 서브태그 순서가 반대라
+       CSS :lang(zh)/[lang=zh-Hans] 어느 쪽과도 일치하지 않았다. */
+    document.documentElement.setAttribute("lang", lang === "zh" ? "zh-Hans" : lang);
     document.documentElement.setAttribute("data-lang", lang);
 
     /* 스크린리더에 언어 변경을 알린다 (index.html 의 role="status" 라이브 리전) */
